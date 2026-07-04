@@ -1,61 +1,101 @@
 # IT Risk & Compliance Tracker
 
-Portfolio-ready Flask MVP for tracking IT assets, risks, controls, mitigation plans, compliance requirements, evidence records, reports, and audit logs.
+A portfolio-ready Flask application for managing IT assets, risks, controls, mitigation plans, compliance requirements, evidence records, management reports, and audit logs.
+
+## Project Overview
+
+IT Risk & Compliance Tracker is a SQLite-backed governance, risk, and compliance (GRC) web application. It simulates how an IT governance team tracks operational risk ownership, control effectiveness, mitigation progress, compliance status, evidence references, and management reporting in one structured system.
 
 ## Project Status
 
-Complete working MVP for local demonstration and GitHub screenshots.
+Complete working MVP for local demonstration, GitHub portfolio review, and screenshot walkthroughs. The app includes seeded demo data, role-based access control, role-specific dashboards, Excel report exports, and Playwright screenshot capture.
 
 ## Business Problem
 
-IT governance teams need a structured way to identify risks, assign owners, map controls, track mitigation progress, monitor compliance, and produce management reports.
+Organizations need a clear way to identify IT risks, assign accountability, monitor control coverage, track mitigation work, verify compliance requirements, collect evidence, and communicate risk posture to management. Without a central workflow, risk and compliance information is often fragmented across spreadsheets, emails, and disconnected follow-up notes.
 
 ## Solution Summary
 
-This app connects asset inventory, risk scoring, controls, mitigation plans, compliance checklist items, evidence references, dashboards, Excel reports, and audit logs in one SQLite-backed Flask project.
+This project provides a practical IT GRC tracker built with Flask. It connects assets, risks, controls, mitigation plans, compliance checklist items, evidence records, reports, and audit logs through relational data models and role-aware workflows.
 
 ## Key Features
 
-- Session authentication with Admin, Risk Analyst, Control Owner, and Manager roles
-- Role-aware dashboard KPIs and Chart.js visuals
-- Asset, risk, control, mitigation, compliance, and evidence registers
-- Risk score = impact x likelihood, with automatic Low/Medium/High/Critical levels
+- Session authentication with Admin, Manager, Risk Analyst, and Control Owner roles
+- Role-based navigation and route-level access control
+- Role-specific dashboards with scoped KPIs and Chart.js visualizations
+- Asset register for systems, infrastructure, applications, and cloud services
+- Risk register with automatic risk scoring and Low/Medium/High/Critical levels
+- Controls library with owner, status, effectiveness, and review tracking
 - Risk-control mapping with duplicate prevention
-- Browser reports with Excel export through Pandas/openpyxl
-- Admin-only audit log page
-- Seed data with realistic IT GRC examples
+- Mitigation plan tracking with due dates, progress, status, and overdue handling
+- Compliance checklist with owner, status, evidence reference, and review date
+- Evidence records linked to risks, controls, mitigation plans, or compliance items
+- Browser reports with Excel export through Pandas and openpyxl
+- Admin-only audit logs for important system actions
+- Playwright screenshot workflow for portfolio images
 
-## Demo Users
+## User Roles
 
-| Email | Password | Role |
-|---|---|---|
-| admin@example.com | admin123 | Admin |
-| analyst@example.com | analyst123 | Risk Analyst |
-| owner@example.com | owner123 | Control Owner |
-| manager@example.com | manager123 | Manager |
+| Role | Purpose |
+|---|---|
+| Admin | Full access to all modules, records, reports, and audit logs |
+| Manager | Read-only management view of risks, dashboards, and reports |
+| Risk Analyst | Manages assigned risks, mitigation plans, risk-control mappings, and related evidence |
+| Control Owner | Updates assigned controls, mitigation progress, compliance items, and related evidence |
 
 ## Tech Stack
 
-Python, Flask, SQLite, SQLAlchemy, Bootstrap, Chart.js, Pandas, openpyxl, Werkzeug password hashing, Playwright.
+- Python
+- Flask
+- SQLite
+- SQLAlchemy
+- HTML
+- CSS
+- Bootstrap
+- Chart.js
+- Pandas
+- openpyxl
+- Werkzeug password hashing
+- Playwright
 
-## Database Entities
+## Risk Scoring Logic
 
-User, Department, Asset, Risk, Control, RiskControl, MitigationPlan, ComplianceItem, EvidenceRecord, AuditLog.
+Risk score is calculated as:
 
-## Risk Scoring
+```text
+Risk Score = Impact x Likelihood
+```
 
-Impact and likelihood use a 1-5 scale. The risk score is impact x likelihood.
+Impact and likelihood use a 1-5 scale.
 
-- 1-5: Low
-- 6-10: Medium
-- 11-15: High
-- 16-25: Critical
+| Score Range | Risk Level |
+|---|---|
+| 1-5 | Low |
+| 6-10 | Medium |
+| 11-15 | High |
+| 16-25 | Critical |
 
 ## Dashboard KPIs
 
-The dashboard shows total risks, high and critical risks, open and overdue mitigation plans, compliance completion, controls needing review, and role-specific assigned work.
+Admin and Manager dashboards show management-level GRC health, while Risk Analyst and Control Owner dashboards show scoped work assigned to the signed-in user.
+
+Core KPI examples include:
+
+- Total Risks
+- High Risks
+- Critical Risks
+- Open Mitigation Plans
+- Overdue Mitigation Plans
+- Compliance Completion %
+- Controls Needing Review
+- Assigned Risks
+- Assigned Controls
+- Assigned Compliance Items
+- Related Evidence Records
 
 ## Reports
+
+The reports module provides browser-viewable reports with Excel export.
 
 - Risk Register Report
 - High Risk Report
@@ -63,11 +103,22 @@ The dashboard shows total risks, high and critical risks, open and overdue mitig
 - Compliance Status Report
 - Controls Effectiveness Report
 
-Each report includes an Excel export button.
+## Demo Users
+
+| Email | Password | Role |
+|---|---|---|
+| admin@example.com | admin123 | Admin |
+| manager@example.com | manager123 | Manager |
+| analyst@example.com | analyst123 | Risk Analyst |
+| owner@example.com | owner123 | Control Owner |
+
+## Security Note
+
+This is a local portfolio MVP. Passwords are hashed with Werkzeug, but demo users, local SQLite storage, and the development secret key are not production credentials. The app is intended for local review and educational demonstration.
 
 ## Run Locally
 
-Windows PowerShell:
+### Windows PowerShell
 
 ```powershell
 python -m venv venv
@@ -77,7 +128,13 @@ python -m flask --app app init-db
 python app.py
 ```
 
-macOS/Linux:
+Open:
+
+```text
+http://127.0.0.1:5000/login
+```
+
+### macOS/Linux
 
 ```bash
 python3 -m venv venv
@@ -87,29 +144,36 @@ python -m flask --app app init-db
 python app.py
 ```
 
-Open http://127.0.0.1:5000/login.
+Open:
 
-## Screenshots
-
-Screenshot placeholders and capture guidance are in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md). Generated screenshots are stored in `docs/screenshots/`.
+```text
+http://127.0.0.1:5000/login
+```
 
 ## Project Documentation
 
 - [Project Overview](docs/PROJECT_OVERVIEW.md)
 - [Screenshots](docs/SCREENSHOTS.md)
 
+## Screenshots Preview
+
+![Admin Dashboard](docs/screenshots/02-admin-dashboard.png)
+
+![Risk Register](docs/screenshots/03-risk-register.png)
+
+![Control Owner Dashboard](docs/screenshots/14-control-owner-dashboard.png)
+
+The full screenshot walkthrough is available in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+
 ## Technical Overview
 
-The app uses a small Flask application factory, SQLAlchemy models, Blueprint-based routes, Bootstrap templates, Chart.js dashboard cards, and Pandas Excel exports. The code is intentionally beginner-friendly and modular for technical review.
-
-## Security Note
-
-This is a local portfolio MVP. Passwords are hashed with Werkzeug, but the demo accounts and development secret are not production credentials.
+The application uses a small Flask app setup, SQLAlchemy models, Blueprint-based route modules, Bootstrap templates, Chart.js dashboards, Pandas/openpyxl Excel exports, and Playwright screenshots. Permission logic is centralized in route helpers so role behavior is easy to inspect and explain. The code is intentionally modular and beginner-friendly for a GitHub portfolio project.
 
 ## Future Improvements
 
-- Richer role permissions per record owner
-- Pagination for large registers
-- CSV import for assets and controls
-- More detailed audit history on record detail pages
-- Optional file upload workflow for evidence
+- Add pagination and advanced filters for larger registers
+- Add CSV import for assets, controls, risks, and compliance requirements
+- Add evidence file uploads with secure local storage
+- Add per-record audit history views
+- Add richer report filters and date ranges
+- Add automated tests for permission rules and dashboard scopes
