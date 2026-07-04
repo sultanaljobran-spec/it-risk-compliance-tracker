@@ -197,6 +197,7 @@ http://127.0.0.1:5000/login
 ## Project Documentation
 
 - [Project Overview](docs/PROJECT_OVERVIEW.md)
+- [Project Specification](docs/PROJECT_SPECIFICATION.md)
 - [Screenshots Documentation](docs/SCREENSHOTS.md)
 
 ## Screenshots Preview
