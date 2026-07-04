@@ -15,8 +15,13 @@ def login(page, email, password):
     page.wait_for_load_state("networkidle")
 
 
+def logout(page):
+    page.goto(f"{BASE_URL}/logout", wait_until="networkidle")
+
+
 def capture(page, filename, path):
     page.goto(f"{BASE_URL}{path}", wait_until="networkidle")
+    page.wait_for_timeout(500)
     page.screenshot(path=str(OUTPUT_DIR / filename), full_page=False)
 
 
@@ -38,20 +43,22 @@ def main():
         capture(page, "06-controls-library.png", "/controls/")
         capture(page, "07-mitigation-plans.png", "/mitigations/")
         capture(page, "08-compliance-checklist.png", "/compliance/")
-        capture(page, "09-reports-risk-register.png", "/reports/risk-register")
-        capture(page, "10-audit-logs.png", "/reports/audit-logs")
+        capture(page, "09-evidence-records.png", "/evidence/")
+        capture(page, "10-reports.png", "/reports/")
+        capture(page, "11-audit-logs.png", "/reports/audit-logs")
 
-        page.goto(f"{BASE_URL}/logout")
+        logout(page)
         login(page, "manager@example.com", "manager123")
-        capture(page, "11-manager-dashboard.png", "/dashboard/")
+        capture(page, "12-manager-dashboard.png", "/dashboard/")
+        capture(page, "15-access-denied.png", "/audit-logs/")
 
-        page.goto(f"{BASE_URL}/logout")
+        logout(page)
         login(page, "analyst@example.com", "analyst123")
-        capture(page, "12-analyst-dashboard.png", "/dashboard/")
+        capture(page, "13-risk-analyst-dashboard.png", "/dashboard/")
 
-        page.goto(f"{BASE_URL}/logout")
+        logout(page)
         login(page, "owner@example.com", "owner123")
-        capture(page, "13-control-owner-dashboard.png", "/dashboard/")
+        capture(page, "14-control-owner-dashboard.png", "/dashboard/")
 
         browser.close()
 

@@ -12,10 +12,12 @@ Expected captures:
 6. `06-controls-library.png` - Controls and effectiveness badges
 7. `07-mitigation-plans.png` - Mitigation action tracking
 8. `08-compliance-checklist.png` - Compliance status checklist
-9. `09-reports-risk-register.png` - Browser report with Excel export
-10. `10-audit-logs.png` - Admin audit trail
-11. `11-manager-dashboard.png` - Manager dashboard
-12. `12-analyst-dashboard.png` - Risk Analyst dashboard
-13. `13-control-owner-dashboard.png` - Control Owner dashboard
+9. `09-evidence-records.png` - Evidence record register
+10. `10-reports.png` - Reports page
+11. `11-audit-logs.png` - Admin audit trail
+12. `12-manager-dashboard.png` - Manager dashboard
+13. `13-risk-analyst-dashboard.png` - Risk Analyst dashboard
+14. `14-control-owner-dashboard.png` - Control Owner dashboard
+15. `15-access-denied.png` - Clean 403 access denied page
 
 Run `python scripts/capture_screenshots.py` while the Flask app is running at `http://127.0.0.1:5000`.
