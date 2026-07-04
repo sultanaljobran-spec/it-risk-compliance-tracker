@@ -76,6 +76,13 @@ The app uses centralized permission helpers to keep role behavior consistent acr
 
 Unauthorized access returns a clean 403 Access Denied page.
 
+## Dashboard Scope by Role
+
+- Admin: global GRC dashboard and audit visibility across the full dataset, including risk exposure, mitigation progress, compliance health, control effectiveness, reports, and audit logs.
+- Manager: management-level read-only view focused on high-risk exposure, mitigation progress, compliance status, and controls needing review.
+- Risk Analyst: assigned risk and mitigation ownership view scoped to risks and mitigation plans owned by the signed-in analyst.
+- Control Owner: assigned controls, compliance, mitigation, and evidence view scoped to records owned by or related to the signed-in control owner.
+
 ## Technical Walkthrough
 
 The Flask app registers route Blueprints for the main modules: authentication, dashboard, assets, risks, controls, mitigation plans, compliance, evidence, and reports. SQLAlchemy relationships connect the GRC entities so dashboards and reports can summarize risk posture from the underlying database.

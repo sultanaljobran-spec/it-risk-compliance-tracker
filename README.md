@@ -8,7 +8,9 @@ IT Risk & Compliance Tracker is a SQLite-backed governance, risk, and compliance
 
 ## Project Status
 
-Complete working MVP for local demonstration, GitHub portfolio review, and screenshot walkthroughs. The app includes seeded demo data, role-based access control, role-specific dashboards, Excel report exports, and Playwright screenshot capture.
+Portfolio-ready local MVP designed for GitHub review, technical demonstration, and project walkthrough.
+
+The app includes seeded demo data, role-based access control, role-specific dashboards, Excel report exports, and Playwright screenshot capture.
 
 ## Business Problem
 
@@ -75,6 +77,17 @@ Impact and likelihood use a 1-5 scale.
 | 11-15 | High |
 | 16-25 | Critical |
 
+## Role-Based Access Summary
+
+The application uses centralized permission helpers and route-level checks so each role sees and manages only the records appropriate to their responsibilities.
+
+- Admin: full access to all pages, records, reports, and audit logs.
+- Manager: read-only access to dashboard, risks, and reports for management review.
+- Risk Analyst: manages assigned risks, owned mitigation plans, risk-control mappings, and related evidence.
+- Control Owner: updates assigned controls, assigned mitigation plans, assigned compliance items, and related evidence.
+
+Unauthorized access returns a clean 403 Access Denied page.
+
 ## Dashboard KPIs
 
 Admin and Manager dashboards show management-level GRC health, while Risk Analyst and Control Owner dashboards show scoped work assigned to the signed-in user.
@@ -114,11 +127,17 @@ The reports module provides browser-viewable reports with Excel export.
 
 ## Security Note
 
-This is a local portfolio MVP. Passwords are hashed with Werkzeug, but demo users, local SQLite storage, and the development secret key are not production credentials. The app is intended for local review and educational demonstration.
+This is a local portfolio MVP. Passwords are hashed with Werkzeug, but demo credentials are included for portfolio review only. The project is not production-ready without additional security hardening such as stronger secret management, production database configuration, HTTPS, audit retention controls, and formal authorization testing.
 
 ## Run Locally
 
 ### Windows PowerShell
+
+Optional PowerShell fix if script activation is blocked:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
 
 ```powershell
 python -m venv venv
@@ -153,15 +172,25 @@ http://127.0.0.1:5000/login
 ## Project Documentation
 
 - [Project Overview](docs/PROJECT_OVERVIEW.md)
-- [Screenshots](docs/SCREENSHOTS.md)
+- [Screenshots Documentation](docs/SCREENSHOTS.md)
 
 ## Screenshots Preview
 
 ![Admin Dashboard](docs/screenshots/02-admin-dashboard.png)
 
+Admin Dashboard: global GRC dashboard and audit visibility for the full seeded dataset.
+
 ![Risk Register](docs/screenshots/03-risk-register.png)
 
+Risk Register: searchable risk records with scoring, ownership, status, and due dates.
+
+![Risk Analyst Dashboard](docs/screenshots/13-risk-analyst-dashboard.png)
+
+Risk Analyst Dashboard: assigned risk and mitigation ownership view.
+
 ![Control Owner Dashboard](docs/screenshots/14-control-owner-dashboard.png)
+
+Control Owner Dashboard: assigned controls, compliance, mitigation, and evidence view.
 
 The full screenshot walkthrough is available in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
 

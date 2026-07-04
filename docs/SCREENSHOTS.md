@@ -101,7 +101,7 @@ The Risk Analyst dashboard is scoped to risks and mitigation plans owned by the 
 
 The Control Owner dashboard is scoped to assigned controls, mitigation plans, compliance items, and related evidence.
 
-### 15. Access Denied
+### 15. Access Denied Page
 
 ![Access Denied](screenshots/15-access-denied.png)
 
