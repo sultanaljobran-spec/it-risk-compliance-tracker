@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login | IT Risk & Compliance Tracker{% endblock %}
+{% block content %}
+<div class="login-shell">
+    <div class="login-panel">
+        <h1>IT Risk & Compliance Tracker</h1>
+        <p class="text-muted">Sign in with a demo account to review the GRC workspace.</p>
+        <form method="post" class="vstack gap-3">
+            <div>
+                <label class="form-label">Email</label>
+                <input class="form-control" type="email" name="email" value="admin@example.com" required>
+            </div>
+            <div>
+                <label class="form-label">Password</label>
+                <input class="form-control" type="password" name="password" value="admin123" required>
+            </div>
+            <button class="btn btn-primary w-100">Sign In</button>
+        </form>
+        <div class="demo-users mt-4">
+            <strong>Demo users</strong>
+            <span>admin@example.com / admin123</span>
+            <span>analyst@example.com / analyst123</span>
+            <span>owner@example.com / owner123</span>
+            <span>manager@example.com / manager123</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

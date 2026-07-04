@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>{{ 'Edit' if asset else 'Add' }} Asset</h1></div>
+<form method="post" class="panel row g-3">
+<div class="col-md-6"><label class="form-label">Asset Name</label><input class="form-control" name="asset_name" value="{{ asset.asset_name if asset else '' }}" required></div>
+<div class="col-md-3"><label class="form-label">Type</label><select class="form-select" name="asset_type">{% for value in ['Business Application','Server','Database','Network Device','Endpoint','Cloud Service'] %}<option {% if asset and asset.asset_type==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Department</label><select class="form-select" name="department_id">{% for d in departments %}<option value="{{ d.id }}" {% if asset and asset.department_id==d.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Owner</label><input class="form-control" name="owner" value="{{ asset.owner if asset else '' }}" required></div>
+<div class="col-md-4"><label class="form-label">Criticality</label><select class="form-select" name="criticality">{% for value in ['Low','Medium','High','Critical'] %}<option {% if asset and asset.criticality==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Status</label><input class="form-control" name="status" value="{{ asset.status if asset else 'Active' }}"></div>
+<div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description">{{ asset.description if asset else '' }}</textarea></div>
+<div class="col-12"><button class="btn btn-primary">Save Asset</button></div>
+</form>
+{% endblock %}

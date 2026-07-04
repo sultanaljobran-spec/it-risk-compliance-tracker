@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ asset.asset_name }}</h1><p>{{ asset.asset_type }} | {{ asset.department.name }}</p></div>{% if permissions.can_edit_asset(current_user, asset) %}<a class="btn btn-outline-secondary" href="{{ url_for('assets.edit_asset', asset_id=asset.id) }}">Edit</a>{% endif %}</div>
+<div class="detail-grid">
+<section class="panel"><h2 class="h5">Asset Details</h2><p>{{ asset.description }}</p><dl class="row"><dt class="col-sm-3">Owner</dt><dd class="col-sm-9">{{ asset.owner }}</dd><dt class="col-sm-3">Criticality</dt><dd class="col-sm-9">{{ asset.criticality }}</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ asset.status }}</dd></dl></section>
+<section class="panel"><h2 class="h5">Related Risks</h2>{% for risk in asset.risks %}<p><a href="{{ url_for('risks.risk_detail', risk_id=risk.id) }}">{{ risk.title }}</a><br><span class="app-badge badge-{{ risk.risk_level|badge }}">{{ risk.risk_level }}</span></p>{% else %}<p class="text-muted">No related risks.</p>{% endfor %}</section>
+</div>
+{% endblock %}

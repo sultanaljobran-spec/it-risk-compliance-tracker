@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>Evidence Records</h1><p>Text references linked to risks, controls, mitigations, and compliance items.</p></div>{% if current_user.role in ['Admin', 'Risk Analyst', 'Control Owner'] %}<a class="btn btn-primary" href="{{ url_for('evidence.create_evidence') }}">Add Evidence</a>{% endif %}</div>
+<div class="table-panel"><table class="table table-hover"><thead><tr><th>Title</th><th>Related Type</th><th>Related ID</th><th>Type</th><th>Reference</th><th>Added By</th><th>Created</th></tr></thead><tbody>{% for record in records %}<tr><td>{{ record.title }}</td><td>{{ record.related_type }}</td><td>{{ record.related_id }}</td><td>{{ record.evidence_type }}</td><td>{{ record.reference }}</td><td>{{ record.user.name }}</td><td>{{ record.created_at.strftime('%Y-%m-%d') }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

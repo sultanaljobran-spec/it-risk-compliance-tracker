@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>Mitigation Plan</h1><p><a href="{{ url_for('risks.risk_detail', risk_id=plan.risk.id) }}">{{ plan.risk.title }}</a></p></div>{% if permissions.can_update_mitigation(current_user, plan) %}<a class="btn btn-outline-secondary" href="{{ url_for('mitigations.edit_mitigation', plan_id=plan.id) }}">Edit</a>{% endif %}</div>
+<section class="panel"><p>{{ plan.action_plan }}</p><dl class="row"><dt class="col-sm-3">Owner</dt><dd class="col-sm-9">{{ plan.owner.name }}</dd><dt class="col-sm-3">Due Date</dt><dd class="col-sm-9">{{ plan.due_date }}</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ 'Overdue' if plan.is_overdue else plan.status }}</dd><dt class="col-sm-3">Progress</dt><dd class="col-sm-9">{{ plan.progress_percentage }}%</dd><dt class="col-sm-3">Notes</dt><dd class="col-sm-9">{{ plan.notes }}</dd></dl></section>
+<section class="panel mt-3"><h2 class="h5">Evidence</h2>{% for item in evidence %}<p>{{ item.title }} | {{ item.reference }}</p>{% else %}<p class="text-muted">No evidence records.</p>{% endfor %}</section>
+{% endblock %}

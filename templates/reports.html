@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>Reports</h1><p>Browser-viewable management reports with Excel exports.</p></div></div>
+<div class="row g-3">{% for slug, title in reports.items() %}<div class="col-md-4"><section class="panel h-100"><h2 class="h5">{{ title }}</h2><p class="text-muted">Review report data in the browser or export to Excel.</p><a class="btn btn-outline-primary" href="{{ url_for('reports.view_report', slug=slug) }}">Open Report</a></section></div>{% endfor %}</div>
+{% endblock %}

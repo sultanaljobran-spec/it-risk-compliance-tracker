@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ item.requirement }}</h1><p>{{ item.category }} | {{ item.department.name }}</p></div>{% if permissions.can_update_compliance(current_user, item) %}<a class="btn btn-outline-secondary" href="{{ url_for('compliance.edit_compliance', item_id=item.id) }}">Edit</a>{% endif %}</div>
+<section class="panel"><dl class="row"><dt class="col-sm-3">Owner</dt><dd class="col-sm-9">{{ item.owner.name }}</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9"><span class="app-badge badge-{{ item.status|badge }}">{{ item.status }}</span></dd><dt class="col-sm-3">Evidence Reference</dt><dd class="col-sm-9">{{ item.evidence_reference }}</dd><dt class="col-sm-3">Review Date</dt><dd class="col-sm-9">{{ item.review_date }}</dd><dt class="col-sm-3">Notes</dt><dd class="col-sm-9">{{ item.notes }}</dd></dl></section>
+<section class="panel mt-3"><h2 class="h5">Evidence</h2>{% for record in evidence %}<p>{{ record.title }} | {{ record.reference }}</p>{% else %}<p class="text-muted">No evidence records.</p>{% endfor %}</section>
+{% endblock %}

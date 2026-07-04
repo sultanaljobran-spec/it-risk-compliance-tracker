@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>Asset Register</h1><p>Systems and infrastructure that carry IT risk.</p></div>{% if permissions.can_create_asset(current_user) %}<a class="btn btn-primary" href="{{ url_for('assets.create_asset') }}">Add Asset</a>{% endif %}</div>
+<div class="table-panel"><table class="table table-hover">
+<thead><tr><th>Asset</th><th>Type</th><th>Department</th><th>Owner</th><th>Criticality</th><th>Status</th><th></th></tr></thead>
+<tbody>{% for asset in assets %}<tr>
+<td><a href="{{ url_for('assets.asset_detail', asset_id=asset.id) }}">{{ asset.asset_name }}</a></td><td>{{ asset.asset_type }}</td><td>{{ asset.department.name }}</td><td>{{ asset.owner }}</td>
+<td><span class="app-badge badge-{{ asset.criticality|badge }}">{{ asset.criticality }}</span></td><td>{{ asset.status }}</td><td class="text-end">{% if permissions.can_edit_asset(current_user, asset) %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('assets.edit_asset', asset_id=asset.id) }}">Edit</a>{% endif %}</td>
+</tr>{% endfor %}</tbody></table></div>
+{% endblock %}

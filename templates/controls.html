@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>Controls Library</h1><p>Safeguards mapped to IT risk scenarios.</p></div>{% if permissions.can_create_control(current_user) %}<a class="btn btn-primary" href="{{ url_for('controls.create_control') }}">Add Control</a>{% endif %}</div>
+<div class="table-panel"><table class="table table-hover"><thead><tr><th>Control</th><th>Category</th><th>Owner</th><th>Department</th><th>Status</th><th>Effectiveness</th><th>Review</th></tr></thead><tbody>{% for control in controls %}<tr><td><a href="{{ url_for('controls.control_detail', control_id=control.id) }}">{{ control.control_name }}</a></td><td>{{ control.category }}</td><td>{{ control.owner.name }}</td><td>{{ control.department.name }}</td><td><span class="app-badge badge-{{ control.status|badge }}">{{ control.status }}</span></td><td><span class="app-badge badge-{{ control.effectiveness|badge }}">{{ control.effectiveness }}</span></td><td>{{ control.review_date }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

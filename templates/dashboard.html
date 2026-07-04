@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>{{ profile.title }}</h1>
+        <p>{{ profile.subtitle }}</p>
+    </div>
+</div>
+<div class="kpi-grid">
+    {% for label, key, suffix in profile.cards %}
+    <div class="kpi"><span>{{ label }}</span><strong>{{ kpis[key] }}{{ suffix }}</strong></div>
+    {% endfor %}
+</div>
+<div class="chart-grid mt-4">
+    {% for chart in charts %}
+    <section class="panel chart-card">
+        <h2>{{ chart.title }}</h2>
+        {% if chart.data %}
+        <canvas id="{{ chart.id }}"></canvas>
+        {% else %}
+        <p class="text-muted">{{ chart.empty_message }}</p>
+        {% endif %}
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const chartData = {{ charts|tojson }};
+const palette = ["#2155a3", "#28a078", "#d68b20", "#c43d4b", "#6f42c1", "#4d6475"];
+for (const chart of chartData) {
+    const canvas = document.getElementById(chart.id);
+    if (!canvas || !chart.data || Object.keys(chart.data).length === 0) {
+        continue;
+    }
+    const entries = Object.entries(chart.data).filter(([label]) => {
+        const normalized = String(label || "").trim().toLowerCase();
+        return normalized && !["undefined", "null", "none"].includes(normalized);
+    });
+    if (entries.length === 0) {
+        continue;
+    }
+    new Chart(canvas, {
+        type: chart.type,
+        data: {
+            labels: entries.map(([label]) => label),
+            datasets: [{
+                label: chart.dataset_label || "Count",
+                data: entries.map(([, value]) => value),
+                backgroundColor: palette
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: chart.show_legend, position: "bottom" } }
+        }
+    });
+}
+</script>
+{% endblock %}
