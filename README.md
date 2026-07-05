@@ -53,11 +53,11 @@ workflows.
 ## User Roles
 
 | Role | Purpose |
-| --- | --- |
-| Admin | Full access to all modules, records, reports, and audit logs |
-| Manager | Read-only management view of risks, dashboards, and reports |
-| Risk Analyst | Manages assigned risks, mitigation plans, risk-control mappings, and related evidence |
-| Control Owner | Updates assigned controls, mitigation progress, compliance items, and related evidence |
+|---|---|
+| Admin | Full access to all modules, records, reports, and audit logs. |
+| Manager | Read-only management view of risks, dashboards, and reports. |
+| Risk Analyst | Manages assigned risks, mitigation plans, risk-control mappings, and related evidence. |
+| Control Owner | Updates assigned controls, mitigation progress, compliance items, and related evidence. |
 
 ## Tech Stack
 
@@ -85,11 +85,11 @@ Risk Score = Impact x Likelihood
 Impact and likelihood use a 1-5 scale.
 
 | Score Range | Risk Level |
-| --- | --- |
-| 1-5 | Low |
-| 6-10 | Medium |
-| 11-15 | High |
-| 16-25 | Critical |
+|---|---|
+| 1–5 | Low |
+| 6–10 | Medium |
+| 11–15 | High |
+| 16–25 | Critical |
 
 ## Role-Based Access Summary
 
@@ -139,7 +139,7 @@ The reports module provides browser-viewable reports with Excel export.
 ## Demo Users
 
 | Email | Password | Role |
-| --- | --- | --- |
+|---|---|---|
 | admin@example.com | admin123 | Admin |
 | manager@example.com | manager123 | Manager |
 | analyst@example.com | analyst123 | Risk Analyst |
